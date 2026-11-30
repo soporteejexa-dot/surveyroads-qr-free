@@ -1,0 +1,24 @@
+name = "surveyroads-qr-free"
+account_id = "67d1ffd49303c9b697f78a16daa58423"
+main = "worker.mjs"
+compatibility_date = "2026-11-30"
+workers_dev = true
+
+[[ratelimits]]
+name = "UPLOAD_LIMIT"
+namespace_id = "202451"
+[ratelimits.simple]
+limit = 10
+period = 60
+
+[[durable_objects.bindings]]
+name = "UPLOAD_BUDGET"
+class_name = "UploadBudget"
+
+[[durable_objects.bindings]]
+name = "SHARES"
+class_name = "ShareFile"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UploadBudget", "ShareFile"]
